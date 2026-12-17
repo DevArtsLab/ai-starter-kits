@@ -1,0 +1,4 @@
+# data/ is site content, not runtime output: kits.json is the catalog source of
+# truth, ignored.json is the curated exclusion registry, candidates.json is the
+# CI-refreshed feed — all consumed by the static site and .github/scripts/update-kits.mjs.
+allow:runtime-dir:data/
