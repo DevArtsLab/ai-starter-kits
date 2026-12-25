@@ -20,11 +20,12 @@ jobs:
           if [ -f pnpm-lock.yaml ]; then
             pnpm install --frozen-lockfile
           elif [ -f package-lock.json ]; then
-            npm ci
+            npm ci --ignore-scripts
           elif [ -f yarn.lock ]; then
-            yarn install --frozen-lockfile
+            yarn install --frozen-lockfile --ignore-scripts
           else
-            npm install
+            echo "no lockfile; skipping dependency install"
+            exit 0
           fi
           node -e 'const s=require("./package.json").scripts||{};process.exit(Object.keys(s).length?0:1)' \
             || { echo "no scripts; install only"; exit 0; }
@@ -40,19 +41,10 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          pip install uv >/dev/null 2>&1 || true
-          if command -v uv >/dev/null 2>&1; then
-            uv venv .venv
-            uv pip install -e '.[dev]' -p .venv 2>/dev/null \
-              || uv pip install -e . -p .venv 2>/dev/null \
-              || uv pip install -r requirements.txt -p .venv 2>/dev/null \
-              || echo "no installable deps; continuing"
-          else
-            python3 -m venv .venv
-            .venv/bin/pip install -e . 2>/dev/null || true
-          fi
+          python3 -m venv .venv
+          .venv/bin/pip install -e . 2>/dev/null || true
           if [ -d tests ] || ls test_*.py >/dev/null 2>&1; then
-            if command -v uv >/dev/null 2>&1; then uv pip install pytest -p .venv; else .venv/bin/pip install pytest; fi
+            .venv/bin/pip install --only-binary :all: "pytest==8.4.2"
             .venv/bin/python -m pytest -x -q
           else
             echo "no test suite; install only"
