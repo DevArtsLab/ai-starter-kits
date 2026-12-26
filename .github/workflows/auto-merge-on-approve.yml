@@ -16,6 +16,7 @@ jobs:
     permissions:
       contents: read
       pull-requests: read
+      checks: read
     if: >-
       (vars.TRUSTED_APPROVERS != '' || vars.REQUIRED_APPROVING_REVIEW_COUNT == '0') &&
       (
