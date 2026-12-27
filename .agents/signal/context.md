@@ -1,6 +1,6 @@
 # Project context
 
-- Updated: 2026-10-29
+- Updated: 2026-12-09
 - Repository: DevArtsLab/ai-starter-kits
 - Visibility: public
 - Context confidence: verified
@@ -19,7 +19,7 @@ metadata pipeline, a controlled discovery queue, and an interactive dashboard.
 
 The default branch is `development`; the product is published on GitHub Pages
 at https://devartslab.github.io/ai-starter-kits/. The catalog currently
-contains 47 kits and the discovery queue contains 9 candidates. These counts
+contains 47 kits and the candidate queue contains 9 candidates. These counts
 can change during the scheduled refresh, so verify them before using them in
 time-sensitive material.
 
