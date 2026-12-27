@@ -4,7 +4,7 @@
 
 | Version   | Supported |
 | --------- | --------- |
-| `master`  | yes       |
+| `development` | yes   |
 | tags      | latest only |
 
 ## Reporting a vulnerability

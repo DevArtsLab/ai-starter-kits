@@ -1,4 +1,4 @@
-# REPO_INDEX.md - ai-starter-kits
+# INDEX.md - ai-starter-kits
 
 > Single source of truth for what lives in this repository.
 > Regenerate when files or folders are added, removed, or substantially rewritten.
@@ -10,8 +10,9 @@
 | Path            | What it is                                                        |
 | --------------- | ----------------------------------------------------------------- |
 | `README.md`     | Entry point                                                       |
-| `REPO_INDEX.md` | This index                                                        |
+| `INDEX.md`      | This index                                                        |
 | `.gitignore`    | Ignore rules                                                      |
+| `.prettierrc.json` | Prettier config                                                |
 | `LICENSE`       | License                                                           |
 | `SECURITY.md`   | Disclosure contact, supported versions                            |
 | `.repo-hygiene` | Repo-hygiene audit exceptions                                     |
