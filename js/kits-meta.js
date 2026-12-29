@@ -7,11 +7,17 @@
    data/kits.json (see .github/scripts/update-kits.mjs).
    ========================================================================== */
 
-const CATEGORIES = [...new Set(KITS.map((k) => k.category))].sort();
+const CATEGORIES = [...new Set(KITS.map((k) => k.category))].sort((a, b) =>
+  a.localeCompare(b),
+);
 
-const LANGUAGES = [...new Set(KITS.flatMap((k) => k.languages))].sort();
+const LANGUAGES = [...new Set(KITS.flatMap((k) => k.languages))].sort((a, b) =>
+  a.localeCompare(b),
+);
 
-const LICENSES = [...new Set(KITS.map((k) => k.license))].sort();
+const LICENSES = [...new Set(KITS.map((k) => k.license))].sort((a, b) =>
+  a.localeCompare(b),
+);
 
 const ADVANTAGE_LABELS = {
   hasUI: "Ships a UI",
