@@ -31,6 +31,7 @@
 
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
+import { dirname, join } from "node:path";
 import { execFileSync } from "node:child_process";
 
 const DATA_PATH = new URL("../../data/kits.json", import.meta.url);
@@ -38,6 +39,14 @@ const OUT_PATH = new URL("../../js/kits-data.js", import.meta.url);
 const CANDIDATES_PATH = new URL("../../data/candidates.json", import.meta.url);
 const IGNORED_PATH = new URL("../../data/ignored.json", import.meta.url);
 const TOKEN = process.env.GITHUB_TOKEN || "";
+
+function trimDashes(value) {
+  let start = 0;
+  let end = value.length;
+  while (start < end && value[start] === "-") start += 1;
+  while (end > start && value[end - 1] === "-") end -= 1;
+  return value.slice(start, end);
+}
 
 const GENERATED_HEADER = `/* ============================================================================
    AI Starter Kit Catalog — GENERATED FILE, do not edit by hand.
@@ -112,10 +121,9 @@ function repoSlug(url) {
 }
 
 function slugify(text) {
-  return String(text)
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "");
+  return trimDashes(
+    String(text).toLowerCase().replace(/[^a-z0-9]+/g, "-"),
+  );
 }
 
 function activityFromPush(pushedAt) {
@@ -427,14 +435,24 @@ writeFileSync(IGNORED_PATH, JSON.stringify(ignoredFile, null, 2) + "\n");
 // Normalise output with prettier so generated files match repo formatting and
 // re-runs stay diff-free. Skipped silently if npx/prettier can't run.
 try {
+  const nodePrefix = dirname(dirname(process.execPath));
+  const npxCli = join(
+    nodePrefix,
+    "lib",
+    "node_modules",
+    "npm",
+    "bin",
+    "npx-cli.js",
+  );
   execFileSync(
-    "npx",
+    process.execPath,
     [
+      npxCli,
       "--yes",
       "prettier@3",
       "--write",
-      ...[DATA_PATH, OUT_PATH, CANDIDATES_PATH, IGNORED_PATH].map(
-        fileURLToPath,
+      ...[DATA_PATH, OUT_PATH, CANDIDATES_PATH, IGNORED_PATH].map((file) =>
+        fileURLToPath(file),
       ),
     ],
     { stdio: "pipe" },

@@ -625,7 +625,7 @@ a {
 }
 .kit-card.is-shortlisted::before {
   content: "\f005";
-  font-family: "Font Awesome 6 Free";
+  font-family: "Font Awesome 6 Free", sans-serif;
   font-weight: 900;
   position: absolute;
   top: -1px;
