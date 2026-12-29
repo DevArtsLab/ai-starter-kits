@@ -14,7 +14,7 @@ permissions:
   pull-requests: write
 
 concurrency:
-  group: conflict-watch-${{ github.repository }}
+  group: conflict-watch-${{ github.repository }}-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
 jobs:
